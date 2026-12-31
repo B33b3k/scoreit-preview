@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScoreIt calculator preview</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0;
+         background: #FCFAF9; color: #282221; display: flex; align-items: center; justify-content: center;
+         min-height: 100vh; }
+  .box { max-width: 420px; padding: 28px; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #554B48; font-size: 14px; line-height: 1.5; }
+  a.btn { display: inline-block; margin-top: 14px; background: #A32635; color: #fff; text-decoration: none;
+          padding: 14px 18px; border-radius: 12px; font-weight: 700; }
+  code { background: #F5EFED; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>ScoreIt - round calculator preview</h1>
+  <p>Two demo games are loaded so you can open a round calculator without setting anything up: a
+     <strong>Marriage</strong> game with five players and a <strong>Call Break</strong> game with four.</p>
+  <p>Tap a game, then the calculator button in the top right of the scoreboard.</p>
+  <p>This is the real app running on the web with demo data in local storage. It is not a build, and
+     nothing here touches the app on your phone.</p>
+  <a class="btn" href="app.html" id="go">Open the preview</a>
+</div>
+<script>
+  var now = new Date().toISOString();
+  function player(gameId, i, name, color) {
+    return { id: gameId + '-p' + i, game_id: gameId, name: name, score: 0, color: color, position: i, created_at: now };
+  }
+  var colors = ['#A32635', '#7C3AED', '#0E7490', '#B45309', '#4B5563', '#DB2777'];
+  var marriage = {
+    id: 'demo-marriage', name: 'Friday night Marriage', status: 'active', is_online: false,
+    current_round: 1, created_at: now, starting_score: 0, target_score: null, score_increment: 1,
+    game_type: 'marriage',
+    players: ['Manish', 'Regan', 'Sujata', 'Suchan', 'Mama'].map(function (n, i) {
+      return player('demo-marriage', i, n, colors[i]);
+    })
+  };
+  var callbreak = {
+    id: 'demo-callbreak', name: 'Call Break', status: 'active', is_online: false,
+    current_round: 1, created_at: now, starting_score: 0, target_score: null, score_increment: 1,
+    game_type: 'callbreak',
+    players: ['Manish', 'Regan', 'Sujata', 'Suchan'].map(function (n, i) {
+      return player('demo-callbreak', i, n, colors[i]);
+    })
+  };
+  try {
+    localStorage.setItem('scoreit.onboarded.v1', '1');
+    localStorage.setItem('scoreit.localGames.v1', JSON.stringify([marriage, callbreak]));
+    localStorage.setItem('scoreit.localScoreEvents.v1', JSON.stringify([]));
+  } catch (e) {}
+</script>
+</body>
+</html>
